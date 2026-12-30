@@ -187,8 +187,11 @@ This package calls:
   NOLD flavors (`nosuggests`, `nold`, full profile only).
 - `.github/workflows/native-checks.yaml` → `sanitizers.yml` (with ASan),
   `valgrind.yml`, `lto.yml`, `gctorture.yml`, `rchk.yml`, `analyzers.yml`
-  and `cran-special.yml`, all `@v1` and all given the same profile.
-- `.github/workflows/coverage.yaml` → `coverage.yml`, pinned to the v1.23.0
+  and `cran-special.yml`, all `@v1`. gctorture runs the wide quick step
+  under a 10-minute budget on every pull request and step 100 weekly and on
+  dispatch, with one `gctorture` issue while the schedule is red; the rest
+  are quick on a pull request and full under `full-ci`.
+- `.github/workflows/coverage.yaml` → `coverage.yml`, pinned to the v1.58.0
   commit, with `contents: write`. The badge goes to `gh-pages`, because the
   `main` ruleset requires pull requests and rejects a bot commit.
 - `.github/workflows/fuzz.yaml` → `fuzz.yml@v1` over
